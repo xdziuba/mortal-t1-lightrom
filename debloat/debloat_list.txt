@@ -1,0 +1,23 @@
+# Mortal T1 debloat (2026-12-08) - disabled for user 0, never uninstalled
+com.google.android.katniss                 # Asystent Google / wyszukiwanie glosowe
+com.xhsx.agingcheckservice                 # fabryczny test wygrzewania (ft.apk), PERSISTENT -> pm uninstall -k --user 0 (disable nie wystarcza)
+android.rockchip.update.service            # OTA updater Rockchipa (moze nadpisac poprawki)
+com.google.android.leanbacklauncher        # stub: boot receiver + czyszczenie cache
+com.google.android.tungsten.setupwraith    # kreator konfiguracji Google TV
+com.google.android.onetimeinitializer      # jednorazowa inicjalizacja Google
+com.google.android.partnersetup            # partner setup Google
+com.android.dynsystem                      # Dynamic System Updates (DSU)
+# com.android.devicelockcontroller  - chroniony (pm odmawia); ograniczony przez appops RUN_ANY_IN_BACKGROUND=ignore + standby bucket restricted
+com.google.android.syncadapters.calendar   # synchronizacja kalendarza
+com.google.android.syncadapters.contacts   # synchronizacja kontaktow
+com.yui.setupcustomization                 # customizer producenta (setup)
+com.sv.tvcustomizer                        # customizer producenta (AndroidTvCustomizer)
+com.example.urlindexshop                   # falszywy skrot "Netflix" producenta (uid system)
+com.liajt.setkey                           # "Apps" - przypisywanie przyciskow pilota (producent)
+com.xhsx.launcherstart                     # przelacznik launcherow producenta (switch.apk, uid system)
+com.google.android.apps.tv.launcherx       # launcher Google TV (zastapiony wlasnym: pl.tvhome.launcher)
+com.google.android.tvrecommendations       # rekomendacje dla launchera Google TV
+com.google.android.youtube.tv              # YouTube (bledy DRM/odtwarzania na tym boksie) - zastapiony przez SmartTube (org.smarttube.stable)
+# nie pakiet: persist.bleRemote.open=0 (byl 1) - SystemUI co 2 s probowal otwierac wylaczony kreator parowania com.swe.myapplication/.PairActivity
+com.android.nfx                            # NFXAccessibility (/system/app): nakladka producenta pilot->dotyk dla telefonowego Netflixa, kod zaszyfrowany Jiagu, nie dziala przy SELinux enforcing
+# nie pakiet: SELinux enforcing tylko do restartu (su 0 setenforce 1); jadro startuje z androidboot.selinux=permissive

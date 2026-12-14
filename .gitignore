@@ -1,0 +1,7 @@
+# Never publish signing keys or large binaries
+*.keystore
+*.jks
+*.img
+*.apk
+*.exe
+launcher/build/
