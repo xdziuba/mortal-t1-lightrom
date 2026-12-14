@@ -79,14 +79,16 @@ Full technical change log: [CHANGES.md](CHANGES.md).
 The flashable image (~2.5 GB) is too large for GitHub and is hosted
 externally:
 
-<!-- TODO(xdziuba): upload the RKDevTool package and paste the link here -->
-**▶ Download: _(link coming — upload the image to SourceForge / AndroidFileHost
-/ archive.org and paste the URL here)_**
+**▶ Download (archive.org): <https://archive.org/details/mortal-t1-lightrom-snapshot-cec>**
 
-The package is a standard Rockchip RKDevTool folder: `config.cfg` + an `Image/`
-folder with `boot.img`, `super.img`, `uboot.img`, `recovery.img`, `misc.img`,
-etc. The `config.cfg` partition layout is included in this repo under
-[`flash/`](flash/).
+- File: `mortal-t1-lightrom-snapshot-cec.zip` (~1.4 GB)
+- SHA-256: `3cf829ece15bb575c5e2ea3d4cfeafe468e797b7605c56d9c7f97d3f7c27c80d`
+
+Inside the zip: `config.cfg` + an `Image/` folder (`super.img`, `boot.img`,
+`uboot.img`, `recovery.img`, `misc.img`, …) and `SHA256SUMS.txt` to verify each
+partition. The same `config.cfg` layout is in this repo under
+[`flash/`](flash/). **The zip is firmware only — no flashing tool is bundled;**
+see below for where to get it.
 
 ---
 
@@ -94,9 +96,10 @@ etc. The `config.cfg` partition layout is included in this repo under
 
 ### Windows — RKDevTool (easiest)
 
-1. Install the Rockchip USB driver (`DriverAssistant`) and
-   **RKDevTool** (Rockchip's tool — get it from Rockchip; not redistributed
-   here).
+1. Install the Rockchip USB driver (**DriverAssistant**) and **RKDevTool**
+   (Rockchip's Windows tool — not redistributed here). Both downloads and the
+   install steps are in Radxa's guide:
+   <https://docs.radxa.com/en/rock5/rock5b/low-level-dev/install-os/rkdevtool_use>
 2. Power off the box. Connect it to the PC with a **USB-A ↔ USB-A (OTG)** cable.
    This box enters **Loader** mode automatically when cabled to a PC.
 3. In RKDevTool, open the **Upgrade Firmware** tab or load the included
@@ -108,7 +111,10 @@ etc. The `config.cfg` partition layout is included in this repo under
 > Do **not** flash `userdata.img` or `security.img` even if present — keep the
 > box's own data and secure-key partitions.
 
-### Linux — rkdeveloptool
+### Linux / macOS — rkdeveloptool
+
+Install **rkdeveloptool** from Rockchip's repo
+(<https://github.com/rockchip-linux/rkdeveloptool>; on macOS: `brew install rkdeveloptool`).
 
 ```sh
 # box in Loader mode (auto, when A–A cabled); check:
